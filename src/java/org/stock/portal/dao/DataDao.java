@@ -5227,6 +5227,9 @@ public List<ScripEOD> getEquityEodDataSupportPriceBased(String paddedScripCode, 
 					 + ", drITMChangein5secAvgCeIv, drITMChangein5secAvgPeIv"
             		 + ", drSelectedStrikeAccumulatedT5Changein5secCeTheta, drSelectedStrikeAccumulatedT5Changein5secPeTheta"
 					 + ", drOTMAccumulatedT5Changein5secCeTheta, drOTMAccumulatedT5Changein5secPeTheta"
+            		 + ", drSelectedStrikeAccumulatedT5Changein5secCeGamma, drSelectedStrikeAccumulatedT5Changein5secPeGamma"
+					 + ", drOTMAccumulatedT5Changein5secCeGamma, drOTMAccumulatedT5Changein5secPeGamma"
+            		 + ", drSelectedStrikeAccumulatedChangein5secCeGamma, drSelectedStrikeAccumulatedChangein5secPeGamma"
             		
             		+ "\r\n").getBytes());
             
@@ -5332,6 +5335,15 @@ public List<ScripEOD> getEquityEodDataSupportPriceBased(String paddedScripCode, 
 			sqlFields.put("drOTMAccumulatedT5Changein5secCeTheta", idx++);
 			sqlFields.put("drOTMAccumulatedT5Changein5secPeTheta", idx++);
 			
+			sqlFields.put("drSelectedStrikeAccumulatedT5Changein5secCeGamma", idx++);
+			sqlFields.put("drSelectedStrikeAccumulatedT5Changein5secPeGamma", idx++);
+			
+			sqlFields.put("drOTMAccumulatedT5Changein5secCeGamma", idx++);
+			sqlFields.put("drOTMAccumulatedT5Changein5secPeGamma", idx++);
+			
+			sqlFields.put("drSelectedStrikeAccumulatedChangein5secCeGamma", idx++);
+			sqlFields.put("drSelectedStrikeAccumulatedChangein5secPeGamma", idx++);
+			
 			String fetchSql = "select " +  String.join(",", sqlFields.keySet())
 					+ ", ceog.ltp as ceLtp, ceog.iv as ceIv, ceog.gamma as ceGamma, ceog.vega as ceVega, ceog.theta as ceTheta, ceog.oi as ceOi, ceog.delta as ceDelta"
 					+ ", peog.ltp as peLtp, peog.iv as peIv, peog.gamma as peGamma, peog.vega as peVega, peog.theta as peTheta, peog.oi as peOi, peog.delta as peDelta"
@@ -5434,7 +5446,10 @@ public List<ScripEOD> getEquityEodDataSupportPriceBased(String paddedScripCode, 
 								
 						+ "," + (Float) rowdata[sqlFields.get("drSelectedStrikeAccumulatedT5Changein5secCeTheta")] + "," + (Float) rowdata[sqlFields.get("drSelectedStrikeAccumulatedT5Changein5secPeTheta")]
 						+ "," + (Float) rowdata[sqlFields.get("drOTMAccumulatedT5Changein5secCeTheta")] + "," + (Float) rowdata[sqlFields.get("drOTMAccumulatedT5Changein5secPeTheta")]
-										
+								
+						+ "," + (Float) rowdata[sqlFields.get("drSelectedStrikeAccumulatedT5Changein5secCeGamma")] + "," + (Float) rowdata[sqlFields.get("drSelectedStrikeAccumulatedT5Changein5secPeGamma")]
+						+ "," + (Float) rowdata[sqlFields.get("drOTMAccumulatedT5Changein5secCeGamma")] + "," + (Float) rowdata[sqlFields.get("drOTMAccumulatedT5Changein5secPeGamma")]
+						+ "," + (Float) rowdata[sqlFields.get("drSelectedStrikeAccumulatedChangein5secCeGamma")] + "," + (Float) rowdata[sqlFields.get("drSelectedStrikeAccumulatedChangein5secPeGamma")]
 								
 						+"\r\n").getBytes());
 			}
