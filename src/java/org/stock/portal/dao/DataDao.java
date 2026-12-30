@@ -5230,8 +5230,12 @@ public List<ScripEOD> getEquityEodDataSupportPriceBased(String paddedScripCode, 
             		 + ", drSelectedStrikeAccumulatedT5Changein5secCeGamma, drSelectedStrikeAccumulatedT5Changein5secPeGamma"
 					 + ", drOTMAccumulatedT5Changein5secCeGamma, drOTMAccumulatedT5Changein5secPeGamma"
             		 + ", drSelectedStrikeAccumulatedChangein5secCeGamma, drSelectedStrikeAccumulatedChangein5secPeGamma"
-            		
-            		+ "\r\n").getBytes());
+            		 + ", minGammaExposure, maxGammaExposure, netGammaExposure"
+            		 + ", selectedAllCEGreeksAvgGamma, selectedAllPEGreeksAvgGamma"
+            		 + ", limitedOTMCEGreeksAvgGamma, limitedOTMPEGreeksAvgGamma"
+            		 + ", CE Gamma above min, CE Gamma below Max"
+					 + ", PE Gamma above min, PE Gamma below Max"
+            		 + "\r\n").getBytes());
             
             SimpleDateFormat postgresFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
             SimpleDateFormat longFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
@@ -5344,6 +5348,21 @@ public List<ScripEOD> getEquityEodDataSupportPriceBased(String paddedScripCode, 
 			sqlFields.put("drSelectedStrikeAccumulatedChangein5secCeGamma", idx++);
 			sqlFields.put("drSelectedStrikeAccumulatedChangein5secPeGamma", idx++);
 			
+			sqlFields.put("minGammaExposure", idx++);
+			sqlFields.put("maxGammaExposure", idx++);
+			sqlFields.put("netGammaExposure", idx++);
+			
+			sqlFields.put("selectedAllCEGreeksAvgGamma", idx++);
+			sqlFields.put("selectedAllPEGreeksAvgGamma", idx++);
+			
+			sqlFields.put("limitedOTMCEGreeksAvgGamma", idx++);
+			sqlFields.put("limitedOTMPEGreeksAvgGamma", idx++);
+			
+			sqlFields.put("CE_Gamma_above_min", idx++);
+			sqlFields.put("CE_Gamma_below_Max", idx++);
+			sqlFields.put("PE_Gamma_above_min", idx++);
+			sqlFields.put("PE_Gamma_below_Max", idx++);
+			
 			String fetchSql = "select " +  String.join(",", sqlFields.keySet())
 					+ ", ceog.ltp as ceLtp, ceog.iv as ceIv, ceog.gamma as ceGamma, ceog.vega as ceVega, ceog.theta as ceTheta, ceog.oi as ceOi, ceog.delta as ceDelta"
 					+ ", peog.ltp as peLtp, peog.iv as peIv, peog.gamma as peGamma, peog.vega as peVega, peog.theta as peTheta, peog.oi as peOi, peog.delta as peDelta"
@@ -5451,6 +5470,14 @@ public List<ScripEOD> getEquityEodDataSupportPriceBased(String paddedScripCode, 
 						+ "," + (Float) rowdata[sqlFields.get("drOTMAccumulatedT5Changein5secCeGamma")] + "," + (Float) rowdata[sqlFields.get("drOTMAccumulatedT5Changein5secPeGamma")]
 						+ "," + (Float) rowdata[sqlFields.get("drSelectedStrikeAccumulatedChangein5secCeGamma")] + "," + (Float) rowdata[sqlFields.get("drSelectedStrikeAccumulatedChangein5secPeGamma")]
 								
+						+ "," + (Float) rowdata[sqlFields.get("minGammaExposure")] + "," + (Float) rowdata[sqlFields.get("maxGammaExposure")]+ "," + (Float) rowdata[sqlFields.get("netGammaExposure")]
+						
+						+ "," + (Float) rowdata[sqlFields.get("selectedAllCEGreeksAvgGamma")] + "," + (Float) rowdata[sqlFields.get("selectedAllPEGreeksAvgGamma")]
+						+ "," + (Float) rowdata[sqlFields.get("limitedOTMCEGreeksAvgGamma")] + "," + (Float) rowdata[sqlFields.get("limitedOTMPEGreeksAvgGamma")]
+								
+						+ "," + (Float) rowdata[sqlFields.get("CE_Gamma_above_min")] + "," + (Float) rowdata[sqlFields.get("CE_Gamma_below_Max")]
+						+ "," + (Float) rowdata[sqlFields.get("PE_Gamma_above_min")] + "," + (Float) rowdata[sqlFields.get("PE_Gamma_below_Max")]
+						
 						+"\r\n").getBytes());
 			}
 			retArray = writer.toByteArray();
